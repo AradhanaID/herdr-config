@@ -1,0 +1,14 @@
+onboarding = false
+
+[theme]
+name = "vesper"
+
+# Tailwind CSS emerald palette (v4, OKLCH -> sRGB)
+#   50 #ecfdf5   100 #d0fae5   200 #a4f4cf   300 #5ee9b5
+#  400 #00d492   500 #00bc7d   600 #009966   700 #007a55
+#  800 #006045   900 #004f3b   950 #002c22
+[theme.custom]
+accent = "#00bc7d" # emerald-500
+
+[ui]
+accent = "#00bc7d" # emerald-500

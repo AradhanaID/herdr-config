@@ -1,0 +1,7 @@
+# Herdr runtime state — never commit
+herdr-server.log
+herdr-client.log
+session.json
+session-snapshots/
+*.sock
+*.lock
