@@ -46,7 +46,7 @@ The accent is applied in these places:
 - `ui.sidebar.agents.rows` / `ui.sidebar.spaces.rows` pin `state_icon` to
   emerald via an explicit `fg`.
 
-Two of those deserve explanation.
+Three of those deserve explanation.
 
 **Why `mauve` rather than a `branch` override.** Token-level `fg` is static:
 `apply_token_style` applies it unconditionally, and neither `SidebarTokenRule`
@@ -65,6 +65,23 @@ other two are transient overlays.
 and `red` for behind, and it is only shown when a repo has diverged. A `fg`
 override would collapse both arrows into a single color and lose that
 distinction.
+
+**Why space rows carry a conditional `state_text`.** Pinning `state_icon` to a
+single color erases the difference between working, blocked, and done — under
+`dots` all three are the same `●`. Agent rows keep a second line of text to
+describe themselves, but space rows have no equivalent, so the state has to go
+somewhere else.
+
+Space rows use `state_text` with ordered rules: `blocked` and `done` match
+first and keep the token visible, and a final `contains = ""` catch-all hides
+it for every other state. Because a resolved row with no visible tokens is
+dropped (`(!resolved.is_empty()).then_some(...)`), idle and working spaces keep
+their normal height while blocked and done spaces grow one extra line.
+
+The label deliberately keeps its semantic color — red for blocked, teal for
+done — rather than being pinned to emerald. That is the one place where the
+distinction carries more value than the uniformity, and it is what makes a
+space's completion state readable again.
 
 Herdr does not derive per-state status colors from `accent`; they are
 hardcoded as status semantics in `status_color()`:

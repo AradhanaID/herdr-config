@@ -32,4 +32,16 @@ rows = [
 rows = [
   [{ token = "state_icon", fg = "#00bc7d" }, "workspace"],
   ["branch", "git_status"],
+  # Pinning state_icon to one color removes the shape/color difference
+  # between working, blocked, and done. Space rows have no second line, so
+  # the label is shown only for the states worth noticing and hidden for the
+  # rest. It keeps its semantic color (red / teal) so it still reads as a
+  # warning or a completion.
+  [
+    { token = "state_text", bold = true, rules = [
+      { equals = "blocked" },
+      { equals = "done" },
+      { contains = "", hide = true },
+    ] },
+  ],
 ]
