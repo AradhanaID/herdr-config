@@ -66,22 +66,27 @@ and `red` for behind, and it is only shown when a repo has diverged. A `fg`
 override would collapse both arrows into a single color and lose that
 distinction.
 
-**Why space rows carry a conditional `state_text`.** Pinning `state_icon` to a
-single color erases the difference between working, blocked, and done — under
-`dots` all three are the same `●`. Agent rows keep a second line of text to
-describe themselves, but space rows have no equivalent, so the state has to go
-somewhere else.
+**Why `status_indicators = "symbols"`.** Pinning every state to one color
+removes the color cue entirely, so the state has to be carried by shape. Herdr
+offers two glyph sets and no per-state override — `StatusIndicatorStyle` has
+exactly two variants, and `state_icon` rejects `rules` with `"sidebar rules
+require a text-valued token"`. The sets are:
 
-Space rows use `state_text` with ordered rules: `blocked` and `done` match
-first and keep the token visible, and a final `contains = ""` catch-all hides
-it for every other state. Because a resolved row with no visible tokens is
-dropped (`(!resolved.is_empty()).then_some(...)`), idle and working spaces keep
-their normal height while blocked and done spaces grow one extra line.
+| Agent state | `dots` (default) | `symbols` |
+| ----------- | ---------------- | --------- |
+| blocked     | `●`              | `×`       |
+| working     | `●`              | `◐`       |
+| done        | `●`              | `✓`       |
+| idle        | `○`              | `○`       |
+| unknown     | `·`              | `·`       |
 
-The label deliberately keeps its semantic color — red for blocked, teal for
-done — rather than being pinned to emerald. That is the one place where the
-distinction carries more value than the uniformity, and it is what makes a
-space's completion state readable again.
+`dots` collapses blocked, working, and done into the same filled `●`, which is
+unreadable once they share one color. `symbols` is the only set that
+distinguishes them, so that is what the config uses.
+
+The glyphs are safe for alignment: `unicode_width` (which Herdr uses via
+`display_width`) treats Ambiguous-width characters as width 1 by default, so
+`✓` (Neutral) and the circles (Ambiguous) all measure one cell.
 
 Herdr does not derive per-state status colors from `accent`; they are
 hardcoded as status semantics in `status_color()`:
@@ -110,21 +115,8 @@ Pinning `state_icon` with `fg` keeps the change local and leaves the semantic
 tokens intact for real warnings. The one side effect is that all agent states
 now share one color, so color no longer distinguishes them.
 
-The config stays on the default `ui.status_indicators = "dots"` glyphs. Note
-that `dots` draws working, blocked, and done as the same filled `●`, so those
-three differ only by `state_text`:
-
-| Agent state | `dots` | `symbols` |
-| ----------- | ------ | --------- |
-| working     | `●`    | `◐`       |
-| blocked     | `●`    | `×`       |
-| done        | `●`    | `✓`       |
-| idle        | `○`    | `○`       |
-| unknown     | `·`    | `·`       |
-
-If the shapes need to distinguish states again, add `state_text` to the Agent
-row — it renders the literal state name and carries the meaning the color used
-to:
+If shape is not enough signal on its own, adding `state_text` to the Agent row
+renders the literal state name alongside it:
 
 ```toml
 [ui.sidebar.agents]

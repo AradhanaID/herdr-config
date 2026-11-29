@@ -10,8 +10,6 @@ name = "vesper"
 #
 # Herdr hardcodes per-state status colors instead of deriving them from
 # accent, so sidebar tokens are pinned to emerald explicitly below.
-# Kept on the default "dots" glyphs; note that dots draws working, blocked,
-# and done as the same filled ●, so those three differ only by state_text.
 [theme.custom]
 accent = "#00bc7d" # emerald-500
 # Vesper's mauve is the only token that varies with focus: it colors the
@@ -21,6 +19,9 @@ mauve = "#00bc7d" # emerald-500
 
 [ui]
 accent = "#00bc7d" # emerald-500
+# Pinning every state to one color removes the color cue, so state is carried
+# by shape instead: × blocked, ◐ working, ✓ done, ○ idle, · unknown.
+status_indicators = "symbols"
 
 [ui.sidebar.agents]
 rows = [
@@ -32,16 +33,4 @@ rows = [
 rows = [
   [{ token = "state_icon", fg = "#00bc7d" }, "workspace"],
   ["branch", "git_status"],
-  # Pinning state_icon to one color removes the shape/color difference
-  # between working, blocked, and done. Space rows have no second line, so
-  # the label is shown only for the states worth noticing and hidden for the
-  # rest. It keeps its semantic color (red / teal) so it still reads as a
-  # warning or a completion.
-  [
-    { token = "state_text", bold = true, rules = [
-      { equals = "blocked" },
-      { equals = "done" },
-      { contains = "", hide = true },
-    ] },
-  ],
 ]
