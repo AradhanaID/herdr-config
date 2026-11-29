@@ -1,7 +1,7 @@
-# Herdr runtime state — never commit
-herdr-server.log
-herdr-client.log
-session.json
-session-snapshots/
-*.sock
-*.lock
+# This directory is Herdr's live runtime directory as well as a git repo.
+# Ignore everything by default and whitelist only the files worth publishing,
+# so logs, sockets, session state, and anything Herdr adds later stay out.
+*
+!.gitignore
+!README.md
+!config.toml
