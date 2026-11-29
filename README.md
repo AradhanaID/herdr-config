@@ -69,16 +69,31 @@ update marker. Recoloring them turns genuine warnings emerald and destroys the
 signal.
 
 Pinning `state_icon` with `fg` instead keeps the change local to the sidebar.
-The tradeoff is that all states then share one color, so the config sets
-`ui.status_indicators = "symbols"` to keep them distinguishable by shape:
+The tradeoff is that all states then share one color.
 
-| Agent state | Symbol |
-| ----------- | ------ |
-| blocked     | `×`    |
-| working     | `◐`    |
-| done        | `✓`    |
-| idle        | `○`    |
-| unknown     | `·`    |
+The config stays on the default `ui.status_indicators = "dots"` glyphs. Note
+that `dots` draws working, blocked, and done as the same filled `●`, so those
+three differ only by `state_text`:
+
+| Agent state | `dots` | `symbols` |
+| ----------- | ------ | --------- |
+| working     | `●`    | `◐`       |
+| blocked     | `●`    | `×`       |
+| done        | `●`    | `✓`       |
+| idle        | `○`    | `○`       |
+| unknown     | `·`    | `·`       |
+
+If the shapes need to distinguish states again, add `state_text` to the Agent
+row — it renders the literal state name and carries the meaning the color used
+to:
+
+```toml
+[ui.sidebar.agents]
+rows = [
+  [{ token = "state_icon", fg = "#00bc7d" }, "machine", "workspace", "tab"],
+  [{ token = "agent", bold = true }, "state_text"],
+]
+```
 
 `fg` on a styled token is applied after the semantic color, so it wins.
 Token-level styles never affect separators or row backgrounds.
