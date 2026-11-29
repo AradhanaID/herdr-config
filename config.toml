@@ -9,7 +9,7 @@ name = "vesper"
 #  800 #006045   900 #004f3b   950 #002c22
 #
 # Herdr hardcodes per-state status colors instead of deriving them from
-# accent, so the sidebar state icon is pinned to emerald explicitly below.
+# accent, so sidebar tokens are pinned to emerald explicitly below.
 # Kept on the default "dots" glyphs; note that dots draws working, blocked,
 # and done as the same filled ●, so those three differ only by state_text.
 [theme.custom]
@@ -27,5 +27,5 @@ rows = [
 [ui.sidebar.spaces]
 rows = [
   [{ token = "state_icon", fg = "#00bc7d" }, "workspace"],
-  ["branch", "git_status"],
+  [{ token = "branch", fg = "#00bc7d" }, { token = "git_status", fg = "#00bc7d" }],
 ]
