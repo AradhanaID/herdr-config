@@ -38,12 +38,12 @@ Tailwind v4 defines colors in OKLCH, while Herdr accepts hex, named colors, or
 base background — above WCAG AA for normal text. `emerald-600` falls to about
 5.2:1, and `emerald-400` reads closer to mint.
 
-The accent is set in three places:
+The accent is applied in these places:
 
 - `theme.custom.accent` overrides the accent token inside the theme palette.
 - `ui.accent` colors the highlights, borders, and navigation chrome.
-- `theme.custom.yellow` makes the sidebar agent-status icon for the *working*
-  state emerald too.
+- `ui.sidebar.agents.rows` / `ui.sidebar.spaces.rows` pin the `state_icon`
+  to emerald via an explicit `fg`.
 
 That last one needs explaining. Herdr does not derive per-state status colors
 from `accent`; they are hardcoded as status semantics in `status_color()`:
@@ -56,12 +56,30 @@ from `accent`; they are hardcoded as status semantics in `status_color()`:
 | idle        | `green`  |
 | unknown     | `overlay0` |
 
-So the working `●` stays yellow under an accent-only config. Overriding
-`yellow` is the lever. `state_icon` can also take a flat `fg` override in the
-sidebar rows, but that recolors every state at once and loses the distinction
-between working, blocked, and done.
+Vesper ships those as peach (`#ffc799`), red (`#ff8080`), teal (`#66ddcc`) and
+mint (`#99ffe4`). An accent-only config therefore leaves a mint `○` for idle
+agents next to an emerald `●` for working ones — two different circles in two
+different greens.
 
-Side effect to be aware of: `yellow` is not exclusive to the working icon. It
-also colors the config diagnostic banner background, the `↻` update-available
-marker in Settings, and the Connecting/Reconnecting endpoint indicators. All of
-those turn emerald as well.
+Overriding the four semantic tokens works, but they are not exclusive to agent
+state: `green` also colors the copy-feedback toast, the `✓ installed` marker,
+and the online endpoint dot; `red` also colors error banners and attention
+notices; `yellow` also backs the config diagnostic banner and the `↻`
+update marker. Recoloring them turns genuine warnings emerald and destroys the
+signal.
+
+Pinning `state_icon` with `fg` instead keeps the change local to the sidebar.
+The tradeoff is that all states then share one color, so the config sets
+`ui.status_indicators = "symbols"` to keep them distinguishable by shape:
+
+| Agent state | Symbol |
+| ----------- | ------ |
+| blocked     | `×`    |
+| working     | `◐`    |
+| done        | `✓`    |
+| idle        | `○`    |
+| unknown     | `·`    |
+
+`fg` on a styled token is applied after the semantic color, so it wins.
+Token-level styles never affect separators or row backgrounds.
+

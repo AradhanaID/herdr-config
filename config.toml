@@ -7,9 +7,26 @@ name = "vesper"
 #   50 #ecfdf5   100 #d0fae5   200 #a4f4cf   300 #5ee9b5
 #  400 #00d492   500 #00bc7d   600 #009966   700 #007a55
 #  800 #006045   900 #004f3b   950 #002c22
+#
+# Herdr hardcodes per-state status colors instead of deriving them from
+# accent, so the sidebar state icon is pinned to emerald explicitly below.
+# Symbols (instead of dots) keep working/blocked/done/idle distinguishable
+# once they share one color.
 [theme.custom]
 accent = "#00bc7d" # emerald-500
-yellow = "#00bc7d" # emerald-500
 
 [ui]
 accent = "#00bc7d" # emerald-500
+status_indicators = "symbols"
+
+[ui.sidebar.agents]
+rows = [
+  [{ token = "state_icon", fg = "#00bc7d" }, "machine", "workspace", "tab"],
+  ["agent"],
+]
+
+[ui.sidebar.spaces]
+rows = [
+  [{ token = "state_icon", fg = "#00bc7d" }, "workspace"],
+  ["branch", "git_status"],
+]
