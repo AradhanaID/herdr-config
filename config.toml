@@ -14,6 +14,10 @@ name = "vesper"
 # and done as the same filled ●, so those three differ only by state_text.
 [theme.custom]
 accent = "#00bc7d" # emerald-500
+# Vesper's mauve is the only token that varies with focus: it colors the
+# branch / tab line of the *focused* space (overlay0 when unfocused), plus
+# keybind hints in help and the Resize mode badge.
+mauve = "#00bc7d" # emerald-500
 
 [ui]
 accent = "#00bc7d" # emerald-500
@@ -27,5 +31,5 @@ rows = [
 [ui.sidebar.spaces]
 rows = [
   [{ token = "state_icon", fg = "#00bc7d" }, "workspace"],
-  [{ token = "branch", fg = "#00bc7d" }, { token = "git_status", fg = "#00bc7d" }],
+  ["branch", "git_status"],
 ]

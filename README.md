@@ -42,11 +42,32 @@ The accent is applied in these places:
 
 - `theme.custom.accent` overrides the accent token inside the theme palette.
 - `ui.accent` colors the highlights, borders, and navigation chrome.
-- `ui.sidebar.agents.rows` / `ui.sidebar.spaces.rows` pin the `state_icon`
-  to emerald via an explicit `fg`.
+- `theme.custom.mauve` colors the focused space's branch line emerald.
+- `ui.sidebar.agents.rows` / `ui.sidebar.spaces.rows` pin `state_icon` to
+  emerald via an explicit `fg`.
 
-That last one needs explaining. Herdr does not derive per-state status colors
-from `accent`; they are hardcoded as status semantics in `status_color()`:
+Two of those deserve explanation.
+
+**Why `mauve` rather than a `branch` override.** Token-level `fg` is static:
+`apply_token_style` applies it unconditionally, and neither `SidebarTokenRule`
+nor the token context exposes focus. Pinning `branch` would therefore paint
+every space's branch emerald. The focus-dependent color comes from
+`secondary_style`, which resolves to `mauve` when the space is focused and
+`overlay0` when it is not — so recoloring `mauve` turns only the focused branch
+emerald and leaves unfocused ones dim gray.
+
+`mauve` is used in exactly three places, all verified against the v0.9.5
+source: that focused branch/tab line, the keybind hints in the help overlay,
+and the `RESIZE` mode badge. The first is the one you see constantly; the
+other two are transient overlays.
+
+**Why `git_status` is left alone.** It defaults to `green` for the ahead count
+and `red` for behind, and it is only shown when a repo has diverged. A `fg`
+override would collapse both arrows into a single color and lose that
+distinction.
+
+Herdr does not derive per-state status colors from `accent`; they are
+hardcoded as status semantics in `status_color()`:
 
 | Agent state | Token   |
 | ----------- | ------- |
@@ -68,8 +89,9 @@ notices; `yellow` also backs the config diagnostic banner and the `↻`
 update marker. Recoloring them turns genuine warnings emerald and destroys the
 signal.
 
-Pinning `state_icon` with `fg` instead keeps the change local to the sidebar.
-The tradeoff is that all states then share one color.
+Pinning `state_icon` with `fg` keeps the change local and leaves the semantic
+tokens intact for real warnings. The one side effect is that all agent states
+now share one color, so color no longer distinguishes them.
 
 The config stays on the default `ui.status_indicators = "dots"` glyphs. Note
 that `dots` draws working, blocked, and done as the same filled `●`, so those
