@@ -38,7 +38,30 @@ Tailwind v4 defines colors in OKLCH, while Herdr accepts hex, named colors, or
 base background — above WCAG AA for normal text. `emerald-600` falls to about
 5.2:1, and `emerald-400` reads closer to mint.
 
-The accent is set in two places, both of which are needed:
+The accent is set in three places:
 
 - `theme.custom.accent` overrides the accent token inside the theme palette.
 - `ui.accent` colors the highlights, borders, and navigation chrome.
+- `theme.custom.yellow` makes the sidebar agent-status icon for the *working*
+  state emerald too.
+
+That last one needs explaining. Herdr does not derive per-state status colors
+from `accent`; they are hardcoded as status semantics in `status_color()`:
+
+| Agent state | Token   |
+| ----------- | ------- |
+| working     | `yellow` |
+| blocked     | `red`    |
+| done        | `teal`   |
+| idle        | `green`  |
+| unknown     | `overlay0` |
+
+So the working `●` stays yellow under an accent-only config. Overriding
+`yellow` is the lever. `state_icon` can also take a flat `fg` override in the
+sidebar rows, but that recolors every state at once and loses the distinction
+between working, blocked, and done.
+
+Side effect to be aware of: `yellow` is not exclusive to the working icon. It
+also colors the config diagnostic banner background, the `↻` update-available
+marker in Settings, and the Connecting/Reconnecting endpoint indicators. All of
+those turn emerald as well.

@@ -9,6 +9,7 @@ name = "vesper"
 #  800 #006045   900 #004f3b   950 #002c22
 [theme.custom]
 accent = "#00bc7d" # emerald-500
+yellow = "#00bc7d" # emerald-500
 
 [ui]
 accent = "#00bc7d" # emerald-500
